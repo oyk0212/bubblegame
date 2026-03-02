@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  name          String?
+  createdAt     DateTime       @default(now())
+  subscriptions Subscription[]
+  quotas        Quota?
+  packAccess    UserPackAccess[]
+}
+
+model Subscription {
+  id                 String   @id @default(uuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id])
+  paypalSubscriptionId String   @unique
+  status             String
+  planId             String
+  currentPeriodEnd   DateTime
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model Quota {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  limit     Int      @default(50)
+  used      Int      @default(0)
+  resetAt   DateTime
+}
+
+model CustomPack {
+  id             String   @id @default(uuid())
+  topicNormalized String  @unique
+  topicDisplay   String
+  level          String
+  jsonBlob       String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  userAccess     UserPackAccess[]
+}
+
+model UserPackAccess {
+  id           String     @id @default(uuid())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id])
+  customPackId String
+  customPack   CustomPack @relation(fields: [customPackId], references: [id])
+  createdAt    DateTime   @default(now())
+
+  @@unique([userId, customPackId])
+}

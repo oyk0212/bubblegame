@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Magic Math Balloon Pop</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-hidden">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<!-- Background Layer: Bright blue sky with fluffy clouds -->
+<div class="absolute inset-0 z-0 bg-gradient-to-b from-primary/40 to-primary/10">
+<div class="absolute top-20 left-10 w-32 h-16 bg-white/60 rounded-full blur-xl"></div>
+<div class="absolute top-40 right-12 w-48 h-24 bg-white/40 rounded-full blur-2xl"></div>
+<div class="absolute bottom-60 left-1/4 w-40 h-20 bg-white/50 rounded-full blur-lg"></div>
+</div>
+<!-- Camera Feed Overlay (Semi-transparent with neon skeleton) -->
+<div class="absolute inset-0 z-10 flex items-center justify-center opacity-40">
+<div class="relative w-full h-full bg-slate-900/10">
+<!-- SVG Neon Skeleton Placeholder -->
+<svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-80 text-primary drop-shadow-[0_0_8px_rgba(43,140,238,0.8)]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 120">
+<circle cx="50" cy="10" fill="currentColor" r="4"></circle>
+<path d="M50 14 L50 60 M50 20 L30 40 M50 20 L70 40 M50 60 L35 90 M50 60 L65 90" stroke-linecap="round"></path>
+<!-- Highlighted Fingertip -->
+<circle class="animate-pulse fill-white stroke-primary" cx="70" cy="40" r="3"></circle>
+</svg>
+</div>
+</div>
+<!-- Top Header Controls -->
+<div class="relative z-30 flex items-center justify-between p-4 pt-6">
+<div class="flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-full shadow-sm">
+<span class="material-symbols-outlined text-primary text-xl">stars</span>
+<span class="font-bold text-slate-900 dark:text-slate-100">Correct: 3</span>
+</div>
+<div class="flex gap-2">
+<div class="flex items-center gap-1 px-4 py-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-full shadow-sm">
+<span class="material-symbols-outlined text-primary text-xl">timer</span>
+<span class="font-bold text-slate-900 dark:text-slate-100">01:45</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-full shadow-sm">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">close</span>
+</button>
+</div>
+</div>
+<!-- Floating Balloons (Game Area) -->
+<div class="relative z-20 flex-1 grid grid-cols-2 gap-8 p-10 mt-10">
+<!-- Balloon 4 -->
+<div class="flex flex-col items-center justify-start translate-y-10">
+<div class="relative w-24 h-28 bg-rose-400 rounded-full flex items-center justify-center shadow-lg border-b-4 border-rose-500">
+<span class="text-white text-3xl font-bold">4</span>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-1 h-8 bg-slate-400/50"></div>
+</div>
+</div>
+<!-- Balloon 5 (Correct Target) -->
+<div class="flex flex-col items-center justify-end -translate-y-12">
+<div class="relative w-28 h-32 bg-emerald-400 rounded-full flex items-center justify-center shadow-lg border-b-4 border-emerald-500 ring-4 ring-white/50">
+<span class="text-white text-4xl font-bold">5</span>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-1 h-10 bg-slate-400/50"></div>
+<!-- Interaction Sparkles -->
+<div class="absolute -top-4 -right-4 material-symbols-outlined text-yellow-300 scale-150">auto_awesome</div>
+</div>
+</div>
+<!-- Balloon 6 -->
+<div class="flex flex-col items-center justify-center -translate-y-8">
+<div class="relative w-24 h-28 bg-amber-400 rounded-full flex items-center justify-center shadow-lg border-b-4 border-amber-500">
+<span class="text-white text-3xl font-bold">6</span>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-1 h-8 bg-slate-400/50"></div>
+</div>
+</div>
+<!-- Balloon 7 -->
+<div class="flex flex-col items-center justify-start translate-y-16">
+<div class="relative w-24 h-28 bg-violet-400 rounded-full flex items-center justify-center shadow-lg border-b-4 border-violet-500">
+<span class="text-white text-3xl font-bold">7</span>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-1 h-8 bg-slate-400/50"></div>
+</div>
+</div>
+</div>
+<!-- Math Question Bubble (Bottom) -->
+<div class="relative z-30 px-6 pb-12">
+<div class="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-2xl border-4 border-primary/20 flex flex-col items-center justify-center">
+<div class="absolute -top-6 bg-primary text-white px-6 py-2 rounded-full font-bold text-sm tracking-widest uppercase">
+                    Magic Hand Question
+                </div>
+<h1 class="text-slate-900 dark:text-slate-100 text-[64px] font-bold leading-none tracking-tight">
+                    3 + 2 = ?
+                </h1>
+<p class="mt-4 text-slate-500 dark:text-slate-400 font-medium">Touch the correct balloon!</p>
+</div>
+</div>
+<!-- Home Indicator (iOS Style) -->
+<div class="relative z-30 w-full flex justify-center pb-2">
+<div class="w-32 h-1.5 bg-slate-900/20 dark:bg-white/20 rounded-full"></div>
+</div>
+</div>
+</body></html>

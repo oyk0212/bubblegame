@@ -1,0 +1,107 @@
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#25f425",
+          "secondary": "#3b82f6",
+          "accent-gold": "#fbbf24",
+          "background-light": "#f5f8f5",
+          "background-dark": "#102210",
+        },
+        fontFamily: {
+          "display": ["Spline Sans", "sans-serif"]
+        },
+        borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background-light dark:bg-background-dark font-display antialiased">
+<div class="relative mx-auto min-h-screen max-w-[430px] overflow-hidden bg-background-light dark:bg-background-dark shadow-2xl">
+<!-- Background Layer (Magical Forest) -->
+<div class="absolute inset-0 z-0">
+<div class="h-full w-full bg-cover bg-center opacity-40 mix-blend-overlay" data-alt="A sunny magical forest with soft light rays" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD3w0eO9p5IEwcH6tqwzO2vD6srh5W5f0Ekdx3XSMiQaRVs9IJAN1hKkaBlNPOz9mnuwA3Yo5IeuDaMjN7UGVPdEd0z8svf8IcHIBMxHOxc5dQOyrPrCjXBFd3hc3KG6Eaaa9nuws9fuyXM6JLvrrCNJotJdohpc-h-OdO8uFSgmcnwWkGGP580_QEWOgQkT0S6kq9YmgWVNyzqvDdWGmuKJ4Ci5aAUSRXge00xkxOcCGxzcfbTJwEPeyv9C5hT4fFdmbnZM9eHiAg")'></div>
+<!-- Gradient Overlays for depth -->
+<div class="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-background-light dark:to-background-dark"></div>
+</div>
+<!-- Content Wrapper -->
+<div class="relative z-10 flex flex-col items-center px-6 pt-12 pb-8 h-full min-h-screen">
+<!-- Top Banner -->
+<div class="mb-6 w-full transform -rotate-1">
+<div class="bg-primary py-4 px-8 rounded-xl shadow-lg border-4 border-white dark:border-primary/50 text-center">
+<h1 class="text-3xl font-black text-slate-900 uppercase tracking-wider italic">Great Job!</h1>
+</div>
+</div>
+<!-- Character Avatar & Confetti placeholder effect -->
+<div class="relative flex h-64 w-full items-center justify-center mb-4">
+<!-- Floating Elements (Confetti style) -->
+<div class="absolute top-0 left-10 text-primary animate-bounce"><span class="material-symbols-outlined text-4xl">celebration</span></div>
+<div class="absolute bottom-10 right-10 text-accent-gold"><span class="material-symbols-outlined text-3xl">star</span></div>
+<div class="absolute top-20 right-5 text-secondary"><span class="material-symbols-outlined text-2xl">favorite</span></div>
+<!-- Character Container -->
+<div class="h-56 w-56 rounded-full bg-gradient-to-tr from-primary/30 to-secondary/30 border-4 border-white flex items-center justify-center overflow-hidden shadow-2xl">
+<img class="h-full w-full object-cover" data-alt="Cheerful 3D animated character cheering with joy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf2vUfMtn5s1VUe-HrYzijvP14jrs32FvuP2mWdeFH61Q35eiq_iAmYtf94_lBoO454JNz5Ld51Gt3MwGQLvEgkgJuwSnC1Q-wC0Y_0454vxtDIxozWNWQ5OojMuXoyFirJHRJx7praJXCyHHzOjkuaLwXZNSKArbNwXZh60GXGBrQJCJpguUQ75-Lreym9b7bkX-g_wxb8QAuLykpF-KTa44IcXyqjj1MFyLg71C83LTsg51jfWxWUSVOnTjfbTwuL0ENsd0D0OE"/>
+</div>
+</div>
+<!-- Star Rating Section -->
+<div class="flex gap-4 mb-2">
+<span class="material-symbols-outlined text-accent-gold text-6xl drop-shadow-[0_0_15px_rgba(251,191,36,0.8)]" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-accent-gold text-7xl -mt-4 drop-shadow-[0_0_20px_rgba(251,191,36,0.9)]" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-accent-gold text-6xl drop-shadow-[0_0_15px_rgba(251,191,36,0.8)]" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+<!-- Score Card -->
+<div class="bg-white/90 dark:bg-slate-800/90 backdrop-blur-md rounded-2xl p-6 w-full shadow-xl mb-8 border-2 border-primary/20">
+<div class="text-center">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-[0.2em] mb-1">Final Score</p>
+<h2 class="text-5xl font-black text-slate-900 dark:text-slate-100">2,500</h2>
+</div>
+<div class="mt-6 border-t border-slate-200 dark:border-slate-700 pt-4">
+<h3 class="text-center text-primary font-bold text-sm tracking-widest uppercase mb-4">Rewards</h3>
+<div class="flex justify-around items-center">
+<!-- Coin Reward -->
+<div class="flex flex-col items-center">
+<div class="bg-accent-gold/20 p-3 rounded-full mb-2">
+<span class="material-symbols-outlined text-accent-gold text-3xl" style="font-variation-settings: 'FILL' 1">toll</span>
+</div>
+<p class="font-black text-slate-800 dark:text-slate-100">+50 Star Coins</p>
+</div>
+<!-- Divider -->
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
+<!-- Gem Reward -->
+<div class="flex flex-col items-center">
+<div class="bg-secondary/20 p-3 rounded-full mb-2">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1">diamond</span>
+</div>
+<p class="font-black text-slate-800 dark:text-slate-100">+5 Gems</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full flex flex-col gap-4 mt-auto">
+<button class="w-full bg-primary hover:bg-primary/90 text-slate-900 font-black py-5 rounded-xl shadow-lg flex items-center justify-center gap-3 transform transition active:scale-95 border-b-4 border-green-700">
+<span class="material-symbols-outlined font-bold">refresh</span>
+<span class="text-xl uppercase tracking-wider">Play Again</span>
+</button>
+<button class="w-full bg-secondary hover:bg-secondary/90 text-white font-black py-5 rounded-xl shadow-lg flex items-center justify-center gap-3 transform transition active:scale-95 border-b-4 border-blue-800">
+<span class="material-symbols-outlined font-bold">home</span>
+<span class="text-xl uppercase tracking-wider">Back to Lobby</span>
+</button>
+</div>
+<!-- Safe Area Indicator for iOS -->
+<div class="h-4 w-full"></div>
+</div>
+</div>
+</body></html>
